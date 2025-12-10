@@ -1,0 +1,190 @@
+{
+  "name": "django-intelligo",
+  "displayName": "Django IntelliGo",
+  "publisher": "your-name",
+  "version": "0.1.0",
+  "description": "Intelligent Django development tools for VS Code - Smart terminal, navigation, and IDE features",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.84.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "django",
+    "python",
+    "web development",
+    "navigation",
+    "intellisense"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onLanguage:python",
+    "onLanguage:html",
+    "workspaceContains:manage.py",
+    "onCommand:djangoIntelliGo.openTerminal",
+    "onCommand:djangoIntelliGo.sayHello",
+    "onCommand:djangoIntelliGo.indexProject",
+    "onCommand:djangoIntelliGo.generateConfig",
+    "onCommand:djangoIntelliGo.searchDjangoFiles",
+    "onCommand:djangoIntelliGo.searchApps",
+    "onCommand:djangoIntelliGo.searchUrlPatterns",
+    "onCommand:djangoIntelliGo.globalSearch",
+    "onTerminalProfile:djangoIntelliGo.ptyProfile"
+  ],
+  "contributes": {
+    "configuration": {
+      "type": "object",
+      "title": "Django IntelliGo",
+      "properties": {
+        "djangoIntelliGo.projects": {
+          "type": "array",
+          "default": [],
+          "description": "Django 프로젝트 설정",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "프로젝트 이름"
+              },
+              "rootPath": {
+                "type": "string",
+                "description": "프로젝트 루트 경로"
+              },
+              "managePyPath": {
+                "type": "string",
+                "default": "manage.py",
+                "description": "manage.py 파일 경로 (루트 경로 기준 상대 경로)"
+              },
+              "settingsModule": {
+                "type": "string",
+                "description": "Django settings 모듈 (예: myproject.settings)"
+              },
+              "pythonPath": {
+                "type": "string",
+                "description": "Python 인터프리터 경로 (선택사항)"
+              },
+              "templateRoots": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "템플릿 루트 디렉토리 (선택사항)"
+              }
+            },
+            "required": ["name", "rootPath"]
+          }
+        },
+        "djangoIntelliGo.autoDetect": {
+          "type": "boolean",
+          "default": true,
+          "description": "manage.py 파일을 자동으로 감지하여 프로젝트 인덱싱"
+        },
+        "djangoIntelliGo.pythonPath": {
+          "type": "string",
+          "default": "python",
+          "description": "기본 Python 인터프리터 경로"
+        },
+        "djangoIntelliGo.indexTimeout": {
+          "type": "number",
+          "default": 30000,
+          "description": "인덱싱 타임아웃 (밀리초)"
+        },
+        "djangoIntelliGo.enableUrlNavigation": {
+          "type": "boolean",
+          "default": true,
+          "description": "URL 패턴 네비게이션 활성화 (reverse, include, {% url %})"
+        },
+        "djangoIntelliGo.enableModelTracking": {
+          "type": "boolean",
+          "default": true,
+          "description": "Django 모델 필드 추적 활성화"
+        },
+        "djangoIntelliGo.enableStaticFileNavigation": {
+          "type": "boolean",
+          "default": true,
+          "description": "static 파일 네비게이션 활성화"
+        },
+        "djangoIntelliGo.enableCompletion": {
+          "type": "boolean",
+          "default": true,
+          "description": "자동완성 기능 활성화"
+        },
+        "djangoIntelliGo.enableHover": {
+          "type": "boolean",
+          "default": true,
+          "description": "호버 정보 표시 활성화"
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "djangoIntelliGo.openTerminal",
+        "title": "Django IntelliGo: Open PTY Terminal",
+        "category": "Django IntelliGo"
+      },
+      {
+        "command": "djangoIntelliGo.sayHello",
+        "title": "Django IntelliGo: Say Hello",
+        "category": "Django IntelliGo"
+      },
+      {
+        "command": "djangoIntelliGo.indexProject",
+        "title": "Django IntelliGo: Index Project",
+        "category": "Django IntelliGo"
+      },
+      {
+        "command": "djangoIntelliGo.generateConfig",
+        "title": "Django IntelliGo: Generate Sample Configuration",
+        "category": "Django IntelliGo"
+      },
+      {
+        "command": "djangoIntelliGo.searchDjangoFiles",
+        "title": "Django IntelliGo: Search Django Files",
+        "category": "Django IntelliGo"
+      },
+      {
+        "command": "djangoIntelliGo.searchApps",
+        "title": "Django IntelliGo: Search Apps",
+        "category": "Django IntelliGo"
+      },
+      {
+        "command": "djangoIntelliGo.searchUrlPatterns",
+        "title": "Django IntelliGo: Search URL Patterns",
+        "category": "Django IntelliGo"
+      },
+      {
+        "command": "djangoIntelliGo.globalSearch",
+        "title": "Django IntelliGo: Global Search",
+        "category": "Django IntelliGo"
+      }
+    ],
+    "terminal": {
+      "profiles": [
+        {
+          "id": "djangoIntelliGo.ptyProfile",
+          "title": "Django IntelliGo PTY",
+          "icon": "terminal"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --format=cjs --platform=node --external:vscode --sourcemap",
+    "watch": "npm run compile -- --watch",
+    "clean": "rm -rf dist"
+  },
+  "devDependencies": {
+    "@types/glob": "^8.1.0",
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.84.0",
+    "esbuild": "^0.21.0",
+    "typescript": "^5.4.0"
+  },
+  "dependencies": {
+    "glob": "^8.0.3"
+  }
+}
