@@ -181,7 +181,7 @@
     "@types/glob": "^8.1.0",
     "@types/node": "^20.11.0",
     "@types/vscode": "^1.84.0",
-    "esbuild": "^0.21.0",
+    "esbuild": "^0.28.1",
     "typescript": "^5.4.0"
   },
   "dependencies": {
